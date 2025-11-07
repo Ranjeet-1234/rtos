@@ -1,0 +1,15 @@
+Shell script of all arithmetic operations
+
+nano arith.sh
+#!/bin/bash
+a=10
+b=3
+echo "a=$a b=$b"
+echo "Addition: $((a + b))"
+echo "Subtraction: $((a - b))"
+echo "Multiplication: $((a * b))"
+echo "Division (integer): $((a / b))"
+echo "Modulus: $((a % b))"
+
+chmod +x arith.sh
+./arith.sh

@@ -1,0 +1,27 @@
+Python: conditional statement & loop operations; execute multiple files
+
+sudo apt update
+sudo apt install -y build-essential python3 python3-pip make nano
+
+nano cond_loop1.py
+x = int(input("x: "))
+if x % 2 == 0:
+    print("even")
+else:
+    print("odd")
+
+nano cond_loop2.py
+n = int(input("n: "))
+for i in range(1, n+1):
+    print(i)
+
+nano run_both.sh
+#!/bin/bash
+python3 cond_loop1.py <<EOF
+4
+EOF
+python3 cond_loop2.py <<EOF
+5
+EOF
+
+chmod +x run_both.sh && ./run_both.sh

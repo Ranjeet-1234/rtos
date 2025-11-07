@@ -1,0 +1,49 @@
+Create three C files with different arithmetic ops. Execute multiple C programs on Linux
+
+sudo apt update
+sudo apt install -y build-essential python3 python3-pip make nano
+
+nano add.c
+#include <stdio.h>
+
+int add(int a, int b) {
+    return a + b;
+}
+
+nano sub.c
+#include <stdio.h>
+
+int sub(int a, int b) {
+    return a - b;
+}
+
+nano mul.c
+#include <stdio.h>
+
+int mul(int a, int b) {
+    return a * b;
+}
+
+nano main.c
+#include <stdio.h>
+
+// Declare the functions from other files
+int add(int a, int b);
+int sub(int a, int b);
+int mul(int a, int b);
+
+int main() {
+    int a, b;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    printf("\nAddition of %d and %d = %d\n", a, b, add(a, b));
+    printf("Subtraction of %d and %d = %d\n", a, b, sub(a, b));
+    printf("Multiplication of %d and %d = %d\n", a, b, mul(a, b));
+
+    return 0;
+}
+
+gcc main.c add.c sub.c mul.c -o arithmetic
+./arithmetic

@@ -1,0 +1,58 @@
+Create 3 different C files and execute using Makefile
+
+nano add.c
+#include <stdio.h>
+int add(int a, int b) { return a + b; }
+
+
+nano sub.c
+#include <stdio.h>
+int sub(int a, int b) { return a - b; }
+
+
+nano mul.c
+#include <stdio.h>
+int mul(int a, int b) { return a * b; }
+
+nano main.c
+#include <stdio.h>
+
+int add(int, int);
+int sub(int, int);
+int mul(int, int);
+
+int main() {
+    int a = 10, b = 5;
+    printf("add: %d\n", add(a,b));
+    printf("sub: %d\n", sub(a,b));
+    printf("mul: %d\n", mul(a,b));
+    return 0;
+}
+
+nano Makefile
+CC=gcc
+CFLAGS=-Wall -g
+
+all: arithmetic
+
+arithmetic: main.o add.o sub.o mul.o
+	$(CC) $(CFLAGS) -o arithmetic main.o add.o sub.o mul.o
+
+main.o: main.c
+	$(CC) $(CFLAGS) -c main.c
+
+add.o: add.c
+	$(CC) $(CFLAGS) -c add.c
+
+sub.o: sub.c
+	$(CC) $(CFLAGS) -c sub.c
+
+mul.o: mul.c
+	$(CC) $(CFLAGS) -c mul.c
+
+clean:
+	rm -f *.o arithmetic
+
+make
+./arithmetic
+make clean

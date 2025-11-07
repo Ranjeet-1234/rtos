@@ -1,0 +1,39 @@
+Single python file of arithmetic; create another file and execute both via shell script
+
+sudo apt update
+sudo apt install -y build-essential python3 python3-pip make nano
+
+nano arith1.py
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+
+print("\n--- Arithmetic Operations (File 1) ---")
+print(f"Addition: {a} + {b} = {a + b}")
+print(f"Subtraction: {a} - {b} = {a - b}")
+
+nano arith2.py
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+
+print("\n--- Arithmetic Operations (File 2) ---")
+print(f"Multiplication: {a} × {b} = {a * b}")
+
+# Prevent divide by zero
+if b != 0:
+    print(f"Division: {a} ÷ {b} = {a / b}")
+else:
+    print("Division by zero is not allowed.")
+
+nano run_arith.sh
+#!/bin/bash
+# run_arith.sh
+# Script to execute two Python arithmetic programs
+
+echo "Running first Python file (arith1.py)..."
+python3 arith1.py
+
+echo -e "\nRunning second Python file (arith2.py)..."
+python3 arith2.py
+
+chmod +x run_arith.sh
+./run_arith.sh

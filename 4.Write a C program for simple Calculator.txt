@@ -1,0 +1,25 @@
+Write a C program for simple Calculator. Execute on Linux Ubuntu distribution.
+
+sudo apt update
+sudo apt install -y build-essential python3 python3-pip make nano
+
+nano calculator.c
+#include <stdio.h>
+
+int main() {
+    double a, b;
+    char op;
+    printf("Enter expression (e.g. 4.5 + 2): ");
+    if (scanf("%lf %c %lf", &a, &op, &b) != 3) return 1;
+    switch(op) {
+        case '+': printf("%g\n", a + b); break;
+        case '-': printf("%g\n", a - b); break;
+        case '*': printf("%g\n", a * b); break;
+        case '/': if (b != 0) printf("%g\n", a / b); else printf("Divide by zero\n"); break;
+        default: printf("Unknown operator\n");
+    }
+    return 0;
+}
+
+gcc calculator.c -o calc
+./calc

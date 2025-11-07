@@ -1,0 +1,19 @@
+Write a C program that calculates Sum of Natural numbers. 
+sudo apt update
+sudo apt install -y build-essential python3 python3-pip make nano
+
+nano sum.c
+#include <stdio.h>
+
+int main() {
+    int n, i;
+    long sum = 0;
+    printf("Enter n: ");
+    if (scanf("%d", &n) != 1) return 1;
+    for (i = 1; i <= n; ++i) sum += i;
+    printf("Sum of first %d natural numbers = %ld\n", n, sum);
+    return 0;
+}
+
+gcc sum.c -o sum
+./sum

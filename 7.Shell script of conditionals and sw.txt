@@ -1,0 +1,22 @@
+Shell script of conditionals and switch-case
+
+nano conds.sh
+#!/bin/bash
+read -p "Enter number: " n
+if [ $n -gt 0 ]; then
+  echo "Positive"
+elif [ $n -lt 0 ]; then
+  echo "Negative"
+else
+  echo "Zero"
+fi
+
+read -p "Enter choice (a/b/c): " ch
+case $ch in
+  a) echo "You chose a";;
+  b) echo "You chose b";;
+  c) echo "You chose c";;
+  *) echo "Invalid choice";;
+esac
+
+chmod +x conds.sh && ./conds.sh
